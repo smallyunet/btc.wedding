@@ -44,6 +44,7 @@ const elements = {
     halvingRemaining: document.getElementById("halving-remaining"),
     halvingReward: document.getElementById("halving-reward"),
     feedEmpty: document.getElementById("feed-empty"),
+    feedCoverage: document.getElementById("feed-coverage"),
     feedList: document.getElementById("feed-list"),
     feedMore: document.getElementById("feed-more"),
     ledgerSupply: document.getElementById("ledger-supply"),
@@ -284,6 +285,7 @@ function buildCurrentEvents(metrics, publishedAt) {
         events.push({
             id: `fees-current-${fee}`,
             category: "Fees",
+            kind: "live",
             level,
             title: level === "action" ? "Blockspace is expensive" : level === "notable" ? "Fee pressure is elevated" : "Fees remain calm",
             summary: level === "action"
@@ -309,6 +311,7 @@ function buildCurrentEvents(metrics, publishedAt) {
         events.push({
             id: `mempool-current-${size.toFixed(1)}`,
             category: "Mempool",
+            kind: "live",
             level,
             title: level === "action"
                 ? "The mempool is heavily backed up"
@@ -333,6 +336,7 @@ function buildCurrentEvents(metrics, publishedAt) {
         events.push({
             id: `pace-current-${pace.toFixed(1)}`,
             category: "Blocks",
+            kind: "live",
             level,
             title: pace >= 15 ? "Recent blocks are arriving slowly" : pace <= 6 ? "Recent blocks are arriving quickly" : "Block production is near target",
             summary: `The latest observed block intervals average ${pace.toFixed(1)} minutes. Short windows are noisy; Bitcoin targets about 10 minutes over time.`,
@@ -602,6 +606,14 @@ function renderFeed() {
         const node = template.content.firstElementChild.cloneNode(true);
         node.classList.add(item.level || "routine");
         node.querySelector(".feed-level").textContent = item.level === "action" ? "Need action" : item.level === "notable" ? "Worth knowing" : "Normal";
+        const kindLabels = {
+            official: "Official",
+            registry: "Registry",
+            discussion: "Discussion"
+        };
+        const kind = node.querySelector(".feed-kind");
+        kind.textContent = kindLabels[item.kind] || (item.source === "mempool.space" ? "Live" : "Editorial");
+        kind.classList.add(item.kind || (item.source === "mempool.space" ? "live" : "editorial"));
         node.querySelector(".feed-category").textContent = item.category || "Update";
         const time = node.querySelector("time");
         time.dateTime = item.publishedAt || "";
@@ -627,6 +639,10 @@ function renderFeed() {
     setText(elements.feedMore, state.feedExpanded
         ? "Show fewer normal updates"
         : `Show ${hiddenRoutineCount} more normal ${hiddenRoutineCount === 1 ? "update" : "updates"}`);
+
+    const sourceCount = new Set(state.feed.map((item) => item.source).filter(Boolean)).size;
+    const officialCount = state.feed.filter((item) => item.kind === "official" || item.kind === "registry").length;
+    setText(elements.feedCoverage, `${sourceCount} sources monitored · ${officialCount} official or registry ${officialCount === 1 ? "item" : "items"}`);
 }
 
 function renderSatoshiQuote() {

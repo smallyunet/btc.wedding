@@ -101,6 +101,7 @@ function parseOptechFeed(xml) {
             return {
                 id: `optech-${publishedAt || index}`,
                 category: "Protocol",
+                kind: "editorial",
                 level: "routine",
                 title,
                 summary: truncate(content || "A new source-linked Bitcoin Optech update is available."),
@@ -120,6 +121,7 @@ function parseCoreReleases(releases) {
         .map((release) => ({
             id: `core-${release.id}`,
             category: "Software",
+            kind: "official",
             level: release.prerelease ? "notable" : "routine",
             title: release.name || release.tag_name || "Bitcoin Core release",
             summary: release.prerelease
@@ -129,6 +131,148 @@ function parseCoreReleases(releases) {
             source: "Bitcoin Core",
             sourceUrl: release.html_url
         }));
+}
+
+function xmlTag(entry, tag) {
+    return decodeXml(entry.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i"))?.[1] || "");
+}
+
+function parseRssItems(xml) {
+    if (!xml) return [];
+    return Array.from(xml.matchAll(/<item\b[\s\S]*?<\/item>/gi)).map(([item]) => ({
+        title: stripHtml(xmlTag(item, "title")),
+        description: stripHtml(xmlTag(item, "description")),
+        category: stripHtml(xmlTag(item, "category")),
+        publishedAt: xmlTag(item, "pubDate") || null,
+        url: stripHtml(xmlTag(item, "link")),
+        guid: stripHtml(xmlTag(item, "guid"))
+    }));
+}
+
+function parseCoreAnnouncements(xml) {
+    return parseRssItems(xml).slice(0, 5).map((item, index) => {
+        const security = /\b(?:cve|security|vulnerabilit|remote crash|denial.of.service)\b/i.test(`${item.title} ${item.description}`);
+        return {
+            id: `core-announcement-${item.guid || item.publishedAt || index}`,
+            category: security ? "Security" : "Software",
+            kind: "official",
+            level: security ? "notable" : "routine",
+            title: item.title || "Bitcoin Core announcement",
+            summary: truncate(item.description || "An official Bitcoin Core announcement is available.", 260),
+            publishedAt: item.publishedAt,
+            source: "Bitcoin Core",
+            sourceUrl: item.url || "https://bitcoincore.org/en/announcements/"
+        };
+    });
+}
+
+function parseDelvingFeed(xml) {
+    const allowedCategories = new Set(["Implementation", "Protocol Design", "Security", "Mining", "Lightning"]);
+    return parseRssItems(xml)
+        .filter((item) => allowedCategories.has(item.category))
+        .slice(0, 4)
+        .map((item, index) => {
+            const security = item.category === "Security" || /\b(?:cve|vulnerabilit|disclosure|exploit|attack)\b/i.test(item.title);
+            return {
+                id: `delving-${item.guid || item.publishedAt || index}`,
+                category: item.category || "Research",
+                kind: "discussion",
+                level: security ? "notable" : "routine",
+                title: item.title || "Delving Bitcoin discussion",
+                summary: truncate(item.description || "A new technical Bitcoin discussion is available.", 260),
+                publishedAt: item.publishedAt,
+                source: "Delving Bitcoin",
+                sourceUrl: item.url || "https://delvingbitcoin.org/latest"
+            };
+        });
+}
+
+function cleanWikiText(value = "") {
+    return stripHtml(value)
+        .replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1")
+        .replace(/\[\[([^\]]+)\]\]/g, "$1")
+        .trim();
+}
+
+function parseBipIndex(source = "") {
+    const records = {};
+    const pattern = /\|\s*\[\[bip-(\d+)\.(?:md|mediawiki)\|\d+\]\]\s*\n\|([^\n]*)\n\|([^\n]*)\n\|([^\n]*)\n\|([^\n]*)\n\|([^\n]*)/gi;
+
+    for (const match of source.matchAll(pattern)) {
+        const number = String(Number(match[1]));
+        records[number] = {
+            number,
+            path: `bip-${match[1]}.${match[0].includes(".mediawiki") ? "mediawiki" : "md"}`,
+            layer: cleanWikiText(match[2]),
+            title: cleanWikiText(match[3]),
+            type: cleanWikiText(match[5]),
+            status: cleanWikiText(match[6])
+        };
+    }
+
+    return records;
+}
+
+function makeBipUpdates(index, commits, previousIndex = null) {
+    if (!index || !Object.keys(index).length) return [];
+    const updates = [];
+    const publishedAt = new Date().toISOString();
+
+    if (previousIndex && Object.keys(previousIndex).length) {
+        Object.values(index).forEach((record) => {
+            const previousRecord = previousIndex[record.number];
+            const previousStatus = typeof previousRecord === "string" ? previousRecord : previousRecord?.status;
+            const change = !previousRecord
+                ? "was added to"
+                : previousStatus !== record.status
+                    ? `changed from ${previousStatus} to ${record.status} in`
+                    : null;
+            if (!change) return;
+            updates.push({
+                id: `bip-index-${record.number}-${record.status}`,
+                category: "Standards",
+                kind: "registry",
+                level: "notable",
+                title: `BIP ${record.number}: ${record.title}`,
+                summary: `This proposal ${change} the official BIP registry. Registry publication or status does not by itself indicate Bitcoin community consensus or activation.`,
+                publishedAt,
+                source: "Bitcoin BIPs",
+                sourceUrl: `https://github.com/bitcoin/bips/blob/master/${record.path}`
+            });
+        });
+    }
+
+    if (!updates.length && Array.isArray(commits)) {
+        commits.slice(0, 8).forEach((commit) => {
+            const message = String(commit?.commit?.message || "").split("\n")[0];
+            const number = message.match(/\bbip[-_ ]?(\d+)\b/i)?.[1];
+            if (!number || !/(?:close|closed|deploy|deployed|replace|replaced|withdraw|withdrawn|complete|final|propos)/i.test(message)) return;
+            const record = index[String(Number(number))];
+            if (!record) return;
+            updates.push({
+                id: `bip-commit-${commit.sha}`,
+                category: "Standards",
+                kind: "registry",
+                level: "notable",
+                title: `BIP ${record.number} is ${record.status}`,
+                summary: `${record.title} was recently updated in the official BIP registry. Its registry status does not by itself indicate Bitcoin community consensus or activation.`,
+                publishedAt: commit.commit?.author?.date || publishedAt,
+                source: "Bitcoin BIPs",
+                sourceUrl: `https://github.com/bitcoin/bips/blob/master/${record.path}`
+            });
+        });
+    }
+
+    return updates.slice(0, 3);
+}
+
+function updateIdentity(item) {
+    const title = String(item?.title || "")
+        .toLowerCase()
+        .replace(/\breleased?\b/g, "")
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+    return `${item?.category || "update"}:${title}`;
 }
 
 function normalizeQuoteText(value = "") {
@@ -348,10 +492,14 @@ const requests = await Promise.allSettled([
     getJson("https://raw.githubusercontent.com/NakamotoInstitute/nakamotoinstitute.org/master/server/data/forum_threads.json"),
     getJson("https://raw.githubusercontent.com/NakamotoInstitute/nakamotoinstitute.org/master/server/data/emails.json"),
     getJson("https://raw.githubusercontent.com/NakamotoInstitute/nakamotoinstitute.org/master/server/data/email_threads.json"),
-    getJson("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&limit_per_asset=1&page_size=1&paging_from=end")
+    getJson("https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d&limit_per_asset=1&page_size=1&paging_from=end"),
+    getText("https://bitcoincore.org/en/announcements.xml"),
+    getText("https://delvingbitcoin.org/latest.rss"),
+    getText("https://raw.githubusercontent.com/bitcoin/bips/master/README.mediawiki"),
+    getJson("https://api.github.com/repos/bitcoin/bips/commits?per_page=8", { headers: githubHeaders })
 ]);
 
-const [feesResult, mempoolResult, heightResult, difficultyResult, pricesResult, blocksResult, optechResult, releasesResult, satoshiQuotesResult, satoshiPostsResult, satoshiPostThreadsResult, satoshiEmailsResult, satoshiEmailThreadsResult, coinMetricsResult] = requests;
+const [feesResult, mempoolResult, heightResult, difficultyResult, pricesResult, blocksResult, optechResult, releasesResult, satoshiQuotesResult, satoshiPostsResult, satoshiPostThreadsResult, satoshiEmailsResult, satoshiEmailThreadsResult, coinMetricsResult, coreAnnouncementsResult, delvingResult, bipIndexResult, bipCommitsResult] = requests;
 const fees = settledValue(feesResult);
 const mempool = settledValue(mempoolResult);
 const height = settledValue(heightResult);
@@ -366,6 +514,10 @@ const satoshiPostThreads = settledValue(satoshiPostThreadsResult);
 const satoshiEmails = settledValue(satoshiEmailsResult);
 const satoshiEmailThreads = settledValue(satoshiEmailThreadsResult);
 const coinMetricsSupply = latestCoinMetricsSupply(settledValue(coinMetricsResult));
+const coreAnnouncements = parseCoreAnnouncements(settledValue(coreAnnouncementsResult));
+const delvingUpdates = parseDelvingFeed(settledValue(delvingResult));
+const bipIndex = parseBipIndex(settledValue(bipIndexResult));
+const bipUpdates = makeBipUpdates(bipIndex, settledValue(bipCommitsResult), previous?.sourceState?.bipStatuses || previous?.sourceState?.bips);
 const generatedAt = new Date().toISOString();
 const successfulRequests = requests.filter((request) => request.status === "fulfilled").length;
 
@@ -395,10 +547,10 @@ const metrics = {
 const optechUpdates = parseOptechFeed(optechXml);
 const coreUpdates = parseCoreReleases(releases);
 const priorUpdates = Array.isArray(previous?.updates) ? previous.updates : [];
-const updates = [...optechUpdates, ...coreUpdates, ...priorUpdates]
-    .filter((item, index, items) => items.findIndex((candidate) => candidate.id === item.id) === index)
+const updates = [...coreAnnouncements, ...bipUpdates, ...optechUpdates, ...delvingUpdates, ...coreUpdates, ...priorUpdates]
+    .filter((item, index, items) => items.findIndex((candidate) => updateIdentity(candidate) === updateIdentity(item)) === index)
     .sort((left, right) => new Date(right.publishedAt || 0) - new Date(left.publishedAt || 0))
-    .slice(0, 6);
+    .slice(0, 18);
 
 const snapshot = {
     version: 1,
@@ -409,6 +561,11 @@ const snapshot = {
     metrics,
     events: makeNetworkEvents(metrics, generatedAt),
     updates,
+    sourceState: {
+        bipStatuses: Object.keys(bipIndex).length
+            ? Object.fromEntries(Object.values(bipIndex).map((record) => [record.number, record.status]))
+            : previous?.sourceState?.bipStatuses || {}
+    },
     satoshiHistory: makeSatoshiHistory({
         quotes: satoshiQuotes,
         posts: satoshiPosts,
@@ -421,6 +578,9 @@ const snapshot = {
         mempool: [feesResult, mempoolResult, heightResult, difficultyResult, pricesResult, blocksResult].some((result) => result.status === "fulfilled"),
         optech: optechResult.status === "fulfilled",
         bitcoinCore: releasesResult.status === "fulfilled",
+        coreAnnouncements: coreAnnouncementsResult.status === "fulfilled" && coreAnnouncements.length > 0,
+        delving: delvingResult.status === "fulfilled" && delvingUpdates.length > 0,
+        bips: bipIndexResult.status === "fulfilled" && bipCommitsResult.status === "fulfilled" && Object.keys(bipIndex).length > 0,
         satoshiArchive: [satoshiPostsResult, satoshiPostThreadsResult, satoshiEmailsResult, satoshiEmailThreadsResult]
             .every((result) => result.status === "fulfilled"),
         coinMetrics: coinMetricsResult.status === "fulfilled" && coinMetricsSupply !== null

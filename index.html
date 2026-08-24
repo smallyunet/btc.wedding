@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="css/style.css?v=20">
+    <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
     <a class="skip-link" href="#changefeed">Skip to changes</a>
@@ -92,7 +92,7 @@
         <div class="content-layout">
             <section class="feed-section" id="changefeed" aria-labelledby="feed-title">
                 <div class="feed-header">
-                    <div><span class="section-number">01 / Public brief</span><h2 id="feed-title">What matters now</h2><p>Plain-language signals first. Every item links to its original source.</p></div>
+                    <div><span class="section-number">01 / Public brief</span><h2 id="feed-title">What matters now</h2><p>Network conditions, official notices, standards changes, and filtered technical discussion.</p><p class="feed-coverage" id="feed-coverage">Reading trusted sources</p></div>
                     <div class="feed-filters" role="group" aria-label="Filter changes">
                         <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
                         <button type="button" class="filter-button" data-filter="action" aria-pressed="false">Need action</button>
@@ -190,7 +190,7 @@
 
         <details class="about-details">
             <summary>Sources and methodology</summary>
-            <div class="about-content"><p>Bitcoin Changefeed by btc.wedding is a low-noise public network brief. Need action means conditions may affect a transaction or upgrade decision. Worth knowing means a measurable shift deserves a closer look. Normal means no response is expected. Every visitor receives the same public feed; no previous-visit state is used. The archive follows the snapshot’s UTC date and clearly labels the nearest entry when no quote is indexed for that date.</p><nav aria-label="Data sources"><a href="https://mempool.space/" target="_blank" rel="noopener noreferrer">mempool.space</a><a href="https://docs.coinmetrics.io/asset-metrics/supply/ser" target="_blank" rel="noopener noreferrer">Coin Metrics</a><a href="https://bitcoinops.org/" target="_blank" rel="noopener noreferrer">Bitcoin Optech</a><a href="https://github.com/bitcoin/bitcoin/releases" target="_blank" rel="noopener noreferrer">Bitcoin Core</a><a href="https://satoshi.nakamotoinstitute.org/quotes/" target="_blank" rel="noopener noreferrer">Satoshi Nakamoto Institute</a></nav></div>
+            <div class="about-content"><p>Bitcoin Changefeed by btc.wedding is a low-noise public network brief. Need action means conditions may affect a transaction or upgrade decision. Worth knowing means a measurable shift deserves a closer look. Normal means no response is expected. Official notices come from project-controlled feeds; BIP registry entries do not imply consensus or activation; Delving items are explicitly labeled as discussions. Every visitor receives the same public feed.</p><nav aria-label="Data sources"><a href="https://mempool.space/" target="_blank" rel="noopener noreferrer">mempool.space</a><a href="https://docs.coinmetrics.io/asset-metrics/supply/ser" target="_blank" rel="noopener noreferrer">Coin Metrics</a><a href="https://bitcoinops.org/" target="_blank" rel="noopener noreferrer">Bitcoin Optech</a><a href="https://bitcoincore.org/en/announcements.xml" target="_blank" rel="noopener noreferrer">Bitcoin Core notices</a><a href="https://github.com/bitcoin/bips" target="_blank" rel="noopener noreferrer">Bitcoin BIPs</a><a href="https://delvingbitcoin.org/" target="_blank" rel="noopener noreferrer">Delving Bitcoin</a><a href="https://satoshi.nakamotoinstitute.org/quotes/" target="_blank" rel="noopener noreferrer">Satoshi Nakamoto Institute</a></nav></div>
         </details>
     </main>
 
@@ -199,11 +199,11 @@
     <template id="feed-item-template">
         <article class="feed-item">
             <div class="feed-marker" aria-hidden="true"><span></span></div>
-            <div class="feed-meta"><span class="feed-level"></span><span class="feed-category"></span><time></time></div>
+            <div class="feed-meta"><span class="feed-level"></span><span class="feed-kind"></span><span class="feed-category"></span><time></time></div>
             <div class="feed-main"><div class="feed-title-row"><h3></h3><strong class="feed-value"></strong></div><p class="feed-summary"></p></div>
             <a class="source-link" target="_blank" rel="noopener noreferrer"><span>Source</span><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
         </article>
     </template>
-    <script src="js/app.js?v=19" defer></script>
+    <script src="js/app.js?v=20" defer></script>
 </body>
 </html>

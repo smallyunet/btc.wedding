@@ -7,19 +7,21 @@ It turns public network conditions and trusted protocol or software updates into
 ## Product principles
 
 - Public-snapshot-first: show the same current conditions and trusted updates to every visitor.
-- Source-linked: every change links back to mempool.space, Bitcoin Optech, or Bitcoin Core.
+- Source-linked: every change links back to a first-party network, project, registry, archive, or technical-discussion source.
 - No wallet connection, account, portfolio, recommendation, or copied article feed.
 - No previous-visit state or visitor-specific feed is stored or rendered.
 - Static HTML, CSS, and JavaScript; scheduled snapshots are generated during GitHub Pages builds.
 
 ## Data flow
 
-1. `scripts/generate-data.mjs` fetches mempool.space, Coin Metrics daily ledger-visible supply, Bitcoin Optech Atom, Bitcoin Core release data, and the Satoshi Nakamoto Institute's full forum-post and public-email datasets. Its curated quote index is used only to select the strongest excerpt when available.
+1. `scripts/generate-data.mjs` fetches mempool.space, Coin Metrics daily ledger-visible supply, Bitcoin Optech Atom, Bitcoin Core releases and official announcements, the Bitcoin BIPs registry, a category-filtered Delving Bitcoin feed, and the Satoshi Nakamoto Institute's full forum-post and public-email datasets. Its curated quote index is used only to select the strongest excerpt when available.
 2. It writes a bounded fallback snapshot to `data/snapshot.json`.
 3. The browser renders that snapshot immediately, then attempts a fresh mempool.space refresh.
 4. GitHub Actions rebuilds and publishes the site hourly and after every push to `main`.
 
 If an upstream source fails, the generator preserves the last known values and marks the snapshot as partial or fallback instead of inventing data.
+
+Bitcoin Core announcements are labeled official. BIP changes are limited to new registry entries and status changes, and do not imply consensus or activation. Delving Bitcoin entries are restricted to selected technical categories and are labeled as discussions rather than adopted changes.
 
 The archive uses the public snapshot's UTC month and day, so every visitor receives the same entry. Each entry links to its exact Satoshi Nakamoto Institute record and, when available, the original forum or mailing-list URL. A small checked-in supplement covers verified correspondence absent from SNI, including the August 2008 Adam Back exchange, with both the preserved court exhibit and source document linked. Dates without an indexed message are labeled instead of being filled with inferred text.
 
