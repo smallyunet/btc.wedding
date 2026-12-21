@@ -213,11 +213,13 @@
       }
       #stage {
         position: relative;
-        width: min(100%, max(540px, calc(100svh - 200px)));
+        width: min(100%, max(380px, calc(100svh - 206px)));
         aspect-ratio: 1;
         justify-self: center;
         touch-action: pan-y;
         isolation: isolate;
+        /* Contain the rotating square, including its transparent corners. */
+        overflow: clip;
       }
       #stage canvas {
         width: 100%;
@@ -462,6 +464,27 @@
           font-size: 21px;
         }
       }
+      @media (min-width: 741px) and (max-height: 790px) {
+        header {
+          height: 76px;
+        }
+        footer {
+          min-height: 88px;
+        }
+        #stage {
+          width: min(100%, max(340px, 100svh - 164px));
+        }
+        #copy {
+          padding-block: 12px 20px;
+        }
+        h1 {
+          font-size: min(7.5vw, 13svh);
+        }
+        h2 {
+          font-size: min(4.6vw, 7svh);
+          margin: 12px 0;
+        }
+      }
       @media (max-width: 740px) {
         #shell {
           width: 89%;
@@ -489,14 +512,14 @@
           justify-content: center;
         }
         #stage {
-          width: min(99vw, 51svh, 490px);
+          width: min(99vw, max(220px, 100svh - 482px), 490px);
           flex: none;
           order: -1;
         }
         #copy {
           text-align: center;
           width: 100%;
-          padding: 12px 0 28px;
+          padding: 10px 0 20px;
         }
         .eyebrow {
           justify-content: center;
@@ -560,7 +583,7 @@
           margin-left: 0;
         }
         .editing #stage {
-          width: min(72vw, 34svh);
+          width: min(72vw, max(180px, 100svh - 570px));
         }
         .editing #copy {
           padding-top: 0;
@@ -579,13 +602,72 @@
           font-size: 14px;
         }
         .focus #stage {
-          width: 100vw;
+          width: min(100vw, 96svh);
         }
         #audio span {
           display: none;
         }
         #endActions {
           justify-content: center;
+        }
+      }
+      @media (max-width: 740px) {
+        form > .flex,
+        form > label {
+          margin: 10px 0;
+        }
+        form .cta {
+          margin-top: 6px;
+        }
+        form small,
+        #done small {
+          margin-top: 9px;
+        }
+        #done h2 {
+          margin-block: 12px;
+        }
+        form .flex label:first-child {
+          flex: 1.35;
+        }
+        input:focus-visible,
+        select:focus-visible {
+          outline: none;
+          border-color: var(--gold);
+          box-shadow: 0 1px var(--gold);
+        }
+      }
+      @media (max-width: 740px) and (max-height: 790px) {
+        header {
+          height: 58px;
+        }
+        footer {
+          min-height: 64px;
+        }
+        #stage {
+          width: min(96vw, max(192px, 100svh - 396px));
+        }
+        #copy {
+          padding-block: 4px 14px;
+        }
+        h1 {
+          margin: 10px 0;
+          font-size: 44px;
+        }
+        p {
+          margin-bottom: 14px;
+        }
+        #done h2 {
+          font-size: 34px;
+        }
+        .editing #stage {
+          width: min(58vw, max(140px, 100svh - 515px));
+        }
+        .editing h2 {
+          font-size: 32px;
+          margin: 0 0 8px;
+        }
+        .editing #inscription {
+          display: none;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1274,7 +1356,8 @@
         for (let id of ["intro", "editor", "done"]) $(id).hidden = id !== m;
         document.body.classList.toggle("editing", m === "editor");
         update();
-        if (m === "editor") $("name").focus({ preventScroll: true });
+        if (m === "editor" && !matchMedia("(max-width: 740px)").matches)
+          $("name").focus({ preventScroll: true });
         if (m === "done") $("save").focus({ preventScroll: true });
         window.scrollTo(0, 0);
       }
