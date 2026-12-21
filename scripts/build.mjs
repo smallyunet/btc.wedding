@@ -1,28 +1,17 @@
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, rm, readFile } from "node:fs/promises";
+import { Script } from "node:vm";
+import assert from "node:assert/strict";
 
-await import("./generate-data.mjs");
+const html = await readFile("index.html", "utf8");
+const script = html.match(/<script>([\s\S]+?)<\/script>/)[1];
+new Script(script, { filename: "gallery.js" });
+assert(!html.includes("__PRICES__") && !html.includes("__ART__"));
+assert.equal((await readFile("CNAME", "utf8")).trim(), "btc.wedding");
 
-const staticDirectories = ["css", "data", "fonts", "js"];
-const staticFiles = [
-    "apple-touch-icon.png",
-    "CNAME",
-    "favicon-32.png",
-    "icon-192.png",
-    "icon-512-maskable.png",
-    "icon-512.png",
-    "index.html",
-    "manifest.json",
-    "og.png",
-    "og-changefeed.png",
-    "pwa_icon.png"
-];
-
-await rm("dist", { recursive: true, force: true });
+await rm("dist/client", { recursive: true, force: true });
 await mkdir("dist/client", { recursive: true });
 await mkdir("dist/server", { recursive: true });
-
-await Promise.all([
-    ...staticDirectories.map((directory) => cp(directory, `dist/client/${directory}`, { recursive: true })),
-    ...staticFiles.map((file) => cp(file, `dist/client/${file}`)),
-    cp("worker/index.js", "dist/server/index.js")
-]);
+for (const file of ["index.html", "CNAME", "rings.png", "solstice.png"]) {
+  await cp(file, "dist/client/" + file);
+}
+await cp("worker/index.js", "dist/server/index.js");
