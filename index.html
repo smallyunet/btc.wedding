@@ -3,1574 +3,223 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#100f0e" />
     <title>btc.wedding — For better, for worse.</title>
+    <meta name="theme-color" content="#090909" />
     <meta
       name="description"
-      content="Create a personal ring of light from Bitcoin’s price history. A generative artwork for a long-term promise."
+      content="Five generative artworks about Bitcoin, time and commitment. Mark a date with a personal keepsake."
     />
     <link rel="canonical" href="https://btc.wedding/" />
     <link rel="icon" href="/rings.png" />
     <link rel="apple-touch-icon" href="/rings.png" />
-    <meta property="og:type" content="website" />
     <meta property="og:title" content="btc.wedding — For better, for worse." />
-    <meta
-      property="og:description"
-      content="Turn your Bitcoin commitment into a ring of light."
-    />
+    <meta property="og:image" content="https://btc.wedding/aureum.png" />
     <meta property="og:url" content="https://btc.wedding/" />
-    <meta property="og:image" content="https://btc.wedding/solstice.png" />
-    <meta
-      property="og:image:alt"
-      content="Solstice, a luminous ring of golden threads tracing Bitcoin’s history"
-    />
     <meta name="twitter:card" content="summary_large_image" />
-    <style>
-      :root {
-        --paper: #f4edde;
-        --dim: #bcb4a8;
-        --ink: #100f0e;
-        --line: #ffffff25;
-        --gold: #ffc376;
-        --serif: Baskerville, "Times New Roman", serif;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        margin: 0;
-        color: var(--paper);
-        background: var(--ink);
-        font:
-          15px/1.65 -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          sans-serif;
-      }
-      body:before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0.045;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.9' filter='url(%23n)'/%3E%3C/svg%3E");
-        z-index: 5;
-      }
-      button,
-      input,
-      select {
-        font: inherit;
-        color: inherit;
-        background: none;
-        border: 0;
-      }
-      button,
-      select {
-        cursor: pointer;
-      }
-      button {
-        min-height: 44px;
-        padding: 0;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        transition:
-          color 0.3s,
-          background 0.3s,
-          transform 0.3s,
-          border-color 0.3s;
-      }
-      button:hover {
-        color: var(--gold);
-      }
-      button:focus-visible,
-      input:focus-visible,
-      select:focus-visible {
-        outline: 2px solid var(--gold);
-        outline-offset: 4px;
-      }
-      svg {
-        width: 20px;
-        height: 20px;
-        stroke: currentColor;
-        stroke-width: 1.4;
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      #shell {
-        width: min(89%, 1580px);
-        margin: auto;
-        min-height: 100svh;
-        display: flex;
-        flex-direction: column;
-      }
-      header,
-      footer,
-      .flex,
-      .row,
-      nav {
-        display: flex;
-        align-items: center;
-      }
-      header,
-      footer,
-      .row {
-        justify-content: space-between;
-      }
-      header {
-        height: 100px;
-        position: relative;
-        z-index: 2;
-      }
-      .brand {
-        font: 26px var(--serif);
-        letter-spacing: -1px;
-      }
-      .brand svg {
-        width: 40px;
-        height: 34px;
-        color: var(--gold);
-        stroke-width: 1.25;
-      }
-      nav {
-        gap: 34px;
-        font-size: 14px;
-      }
-      nav button:last-child {
-        border-left: 1px solid var(--line);
-        padding-left: 28px;
-      }
-      main {
-        display: grid;
-        grid-template-columns: 40% 60%;
-        flex: 1;
-        align-items: center;
-        position: relative;
-      }
-      #copy {
-        z-index: 1;
-        padding: 34px 0 52px 4%;
-        position: relative;
-      }
-      .eyebrow,
-      .num {
-        font:
-          11px/1.55 "SFMono-Regular",
-          Consolas,
-          monospace;
-        letter-spacing: 0.17em;
-        text-transform: uppercase;
-        color: var(--gold);
-      }
-      .eyebrow {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-      }
-      .eyebrow:before {
-        content: "";
-        width: 32px;
-        height: 1px;
-        background: currentColor;
-      }
-      h1,
-      h2,
-      h3 {
-        font: normal clamp(65px, 7.5vw, 134px)/0.97 var(--serif);
-        letter-spacing: -0.054em;
-        margin: 30px 0 26px;
-      }
-      em {
-        font-weight: 400;
-        color: var(--gold);
-      }
-      h1 {
-        white-space: nowrap;
-      }
-      p {
-        color: var(--dim);
-        margin: 0 0 26px;
-        max-width: 350px;
-        font-size: 16px;
-        line-height: 1.75;
-      }
-      .cta {
-        background: var(--paper);
-        padding: 0 24px;
-        min-height: 55px;
-        border-radius: 40px;
-        color: var(--ink);
-        font-size: 14px;
-        font-weight: 550;
-        gap: 36px;
-      }
-      .cta:hover {
-        color: var(--ink);
-        background: var(--gold);
-        transform: translateY(-2px);
-      }
-      #stage {
-        position: relative;
-        width: min(100%, max(380px, calc(100svh - 206px)));
-        aspect-ratio: 1;
-        justify-self: center;
-        touch-action: pan-y;
-        isolation: isolate;
-        /* Contain the rotating square, including its transparent corners. */
-        overflow: clip;
-      }
-      #stage canvas {
-        width: 100%;
-        height: 100%;
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-      }
-      #ring {
-        animation: orbit 185s linear infinite;
-        mix-blend-mode: screen;
-      }
-      #dust {
-        mix-blend-mode: screen;
-      }
-      @keyframes orbit {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-      .paused #ring {
-        animation-play-state: paused;
-      }
-      #inscription {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-content: center;
-        text-align: center;
-        pointer-events: none;
-        gap: 5px;
-      }
-      #inscription strong {
-        font: italic clamp(18px, 2.2vw, 42px) var(--serif);
-        max-width: 9em;
-        line-height: 1.1;
-        overflow-wrap: anywhere;
-      }
-      #inscription small {
-        font: 10px monospace;
-        letter-spacing: 0.12em;
-        color: var(--gold);
-      }
-      footer {
-        min-height: 106px;
-        border-top: 1px solid var(--line);
-        gap: 20px;
-        position: relative;
-        z-index: 2;
-      }
-      .flex {
-        gap: 12px;
-      }
-      .round {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 1px solid var(--line);
-        flex: none;
-      }
-      .round:hover {
-        border-color: var(--gold);
-      }
-      #label {
-        padding-left: 12px;
-        font: italic 24px var(--serif);
-        min-width: 125px;
-      }
-      #label .num {
-        font-style: normal;
-        font-size: 11px;
-        margin-right: 10px;
-        vertical-align: middle;
-      }
-      #picks {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        gap: 15px;
-      }
-      .pick {
-        width: 58px;
-        height: 58px;
-        border: 1px solid transparent;
-        border-radius: 50%;
-      }
-      .pick canvas {
-        width: 48px;
-      }
-      .pick[aria-pressed="true"] {
-        border-color: var(--gold);
-      }
-      .pick:hover {
-        transform: scale(1.08);
-      }
-      .quiet {
-        color: var(--dim);
-        font-size: 13px;
-      }
-      h2 {
-        font-size: clamp(40px, 4.6vw, 80px);
-        margin: 22px 0;
-      }
-      h3 {
-        font-size: 36px;
-        letter-spacing: -0.03em;
-        margin: 20px 0;
-      }
-      form,
-      #done {
-        max-width: 390px;
-      }
-      label {
-        font-size: 13px;
-        color: var(--dim);
-        display: block;
-        min-width: 0;
-        flex: 1;
-      }
-      input,
-      select {
-        display: block;
-        width: 100%;
-        min-width: 0;
-        min-height: 44px;
-        border-bottom: 1px solid #ffffff48;
-        border-radius: 0;
-        font: 20px var(--serif);
-        padding: 6px 0;
-        color: var(--paper);
-        color-scheme: dark;
-      }
-      option {
-        background: var(--ink);
-      }
-      form > .flex,
-      form > label {
-        margin: 15px 0;
-      }
-      form > .flex {
-        gap: 24px;
-      }
-      form .cta {
-        margin-top: 12px;
-      }
-      form small,
-      #done small {
-        display: block;
-        color: var(--dim);
-        font-size: 12px;
-        margin-top: 14px;
-      }
-      .back {
-        color: var(--dim);
-        font-size: 14px;
-        gap: 8px;
-      }
-      dialog {
-        max-height: 88svh;
-        background: #191816;
-        color: var(--paper);
-        padding: 32px 38px;
-        border: 1px solid #ffffff2b;
-        border-radius: 16px;
-        width: min(540px, 92%);
-      }
-      dialog::backdrop {
-        background: #070604d9;
-        backdrop-filter: blur(10px);
-      }
-      dialog p {
-        font-size: 15px;
-        max-width: none;
-        margin-bottom: 15px;
-      }
-      details {
-        border-top: 1px solid var(--line);
-        padding: 14px 0;
-        font-size: 14px;
-      }
-      summary {
-        cursor: pointer;
-        color: var(--gold);
-        padding: 4px 0;
-      }
-      details p {
-        margin-top: 10px;
-        font-size: 14px;
-      }
-      .focus #copy,
-      .focus header,
-      .focus footer {
-        display: none;
-      }
-      .focus main {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-      }
-      .focus #stage {
-        width: min(100%, 96svh);
-      }
-      #exit {
-        position: fixed;
-        right: 4%;
-        top: 4%;
-        z-index: 3;
-      }
-      [hidden] {
-        display: none !important;
-      }
-      @media (max-width: 950px) {
-        #shell {
-          width: 92%;
-        }
-        #copy {
-          padding-left: 0;
-        }
-        nav {
-          gap: 20px;
-        }
-        #picks {
-          gap: 4px;
-        }
-        .flex {
-          gap: 7px;
-        }
-        #label {
-          min-width: 0;
-          padding-left: 2px;
-        }
-        #stage {
-          width: 100%;
-        }
-        .quiet span {
-          display: none;
-        }
-        p {
-          font-size: 15px;
-        }
-        #inscription strong {
-          font-size: 21px;
-        }
-      }
-      @media (min-width: 741px) and (max-height: 790px) {
-        header {
-          height: 76px;
-        }
-        footer {
-          min-height: 88px;
-        }
-        #stage {
-          width: min(100%, max(340px, 100svh - 164px));
-        }
-        #copy {
-          padding-block: 12px 20px;
-        }
-        h1 {
-          font-size: min(7.5vw, 13svh);
-        }
-        h2 {
-          font-size: min(4.6vw, 7svh);
-          margin: 12px 0;
-        }
-      }
-      @media (max-width: 740px) {
-        #shell {
-          width: 89%;
-        }
-        header {
-          height: 72px;
-        }
-        nav {
-          gap: 14px;
-          font-size: 13px;
-        }
-        nav button:last-child {
-          padding-left: 12px;
-        }
-        .brand {
-          font-size: 21px;
-          gap: 5px;
-        }
-        .brand svg {
-          width: 30px;
-        }
-        main {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-        #stage {
-          width: min(99vw, max(220px, 100svh - 482px), 490px);
-          flex: none;
-          order: -1;
-        }
-        #copy {
-          text-align: center;
-          width: 100%;
-          padding: 10px 0 20px;
-        }
-        .eyebrow {
-          justify-content: center;
-          font-size: 10px;
-        }
-        .eyebrow:before {
-          display: none;
-        }
-        h1 {
-          font-size: clamp(47px, 11.8vw, 73px);
-          margin: 15px 0;
-        }
-        h1 br {
-          display: none;
-        }
-        h1 em {
-          display: block;
-        }
-        p {
-          font-size: 14px;
-          line-height: 1.6;
-          margin: 0 auto 20px;
-          max-width: 310px;
-        }
-        .cta {
-          min-height: 50px;
-        }
-        footer {
-          gap: 8px;
-          min-height: 80px;
-          flex-wrap: wrap;
-        }
-        #picks {
-          display: none;
-        }
-        #label {
-          font-size: 19px;
-        }
-        #label .num {
-          font-size: 10px;
-          margin-right: 5px;
-        }
-        form,
-        #done {
-          margin: auto;
-        }
-        form label {
-          text-align: left;
-        }
-        form .flex {
-          gap: 12px;
-        }
-        form input,
-        form select {
-          font-size: 17px;
-        }
-        dialog {
-          padding: 22px;
-        }
-        dialog p {
-          margin-left: 0;
-        }
-        .editing #stage {
-          width: min(72vw, max(180px, 100svh - 594px));
-        }
-        .editing #copy {
-          padding-top: 0;
-        }
-        .editing h2 {
-          margin: 4px 0 16px;
-        }
-        #inscription strong {
-          font-size: 17px;
-          max-width: 7em;
-        }
-        #inscription small {
-          font-size: 9px;
-        }
-        .editing #inscription strong {
-          font-size: 14px;
-        }
-        .focus #stage {
-          width: min(100vw, 96svh);
-        }
-        #audio span {
-          display: none;
-        }
-        #endActions {
-          justify-content: center;
-        }
-      }
-      @media (max-width: 740px) {
-        form > .flex,
-        form > label {
-          margin: 10px 0;
-        }
-        form .cta {
-          margin-top: 6px;
-        }
-        form small,
-        #done small {
-          margin-top: 9px;
-        }
-        #done h2 {
-          margin-block: 12px;
-        }
-        form .flex label:first-child {
-          flex: 1.35;
-        }
-        input:focus-visible,
-        select:focus-visible {
-          outline: none;
-          border-color: var(--gold);
-          box-shadow: 0 1px var(--gold);
-        }
-      }
-      @media (max-width: 740px) and (max-height: 790px) {
-        header {
-          height: 58px;
-        }
-        footer {
-          min-height: 64px;
-        }
-        #stage {
-          width: min(96vw, max(192px, 100svh - 396px));
-        }
-        #copy {
-          padding-block: 4px 14px;
-        }
-        h1 {
-          margin: 10px 0;
-          font-size: 44px;
-        }
-        p {
-          margin-bottom: 14px;
-        }
-        #done h2 {
-          font-size: 34px;
-        }
-        .editing #stage {
-          width: min(58vw, max(130px, 100svh - 539px));
-        }
-        .editing h2 {
-          font-size: 32px;
-          margin: 0 0 8px;
-        }
-        .editing #inscription {
-          display: none;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        button {
-          transition: none;
-        }
-      }
-      #pledge {
-        overflow-wrap: anywhere;
-      }
-      #stage {
-        max-width: 100vw;
-      }
-      @media (max-width: 370px) {
-        footer {
-          gap: 2px;
-        }
-        footer .flex {
-          gap: 3px;
-        }
-        #label {
-          font-size: 16px;
-        }
-        #label .num {
-          display: none;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="exhibit/style.css" />
   </head>
   <body>
-    <noscript>This gallery requires JavaScript to draw your artwork.</noscript>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="arrow" viewBox="0 0 42 18">
+          <path d="M1 9h39M32 2l8 7-8 7" />
+        </symbol>
+        <symbol id="gem" viewBox="0 0 20 20">
+          <path d="M10 1Q10 10 19 10Q10 10 10 19Q10 10 1 10Q10 10 10 1Z" />
+        </symbol>
+      </defs>
+    </svg>
     <div id="shell">
       <header>
-        <button class="brand" id="home">
-          <svg viewBox="0 0 42 32">
-            <ellipse
-              cx="15"
-              cy="16"
-              rx="10"
-              ry="14"
-              transform="rotate(36 15 16)"
-            />
-            <ellipse
-              cx="27"
-              cy="16"
-              rx="10"
-              ry="14"
-              transform="rotate(36 27 16)"
-            /></svg
+        <button id="brand" aria-label="btc.wedding home">
+          <svg viewBox="0 0 52 40">
+            <g transform="rotate(-32 26 20)">
+              <ellipse cx="21" cy="17" rx="13" ry="17" />
+              <ellipse cx="31" cy="23" rx="13" ry="17" />
+            </g>
+            <use href="#gem" width="10" height="10" x="35" y="1" /></svg
           >btc.wedding
         </button>
         <nav>
-          <button id="about">About</button
-          ><button id="audio" aria-label="Toggle sound" aria-pressed="false">
-            <svg viewBox="0 0 24 24">
-              <path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-7v4" /></svg
-            ><span>Sound off</span>
-          </button>
+          <button id="sound" aria-label="Toggle sound" aria-pressed="false">
+            <i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button
+          ><button id="about">About</button>
         </nav>
       </header>
       <main>
-        <section id="copy">
-          <div id="intro">
-            <div class="eyebrow">Bitcoin · Generative art</div>
-            <h1>
-              For better,<br />
-              <em>for worse.</em>
-            </h1>
-            <p>
-              A ring drawn from Bitcoin’s price history. Make it yours with a
-              promise to keep saving.
-            </p>
-            <button class="cta" id="create">
-              Create your ring
-              <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </button>
+        <div id="caption" class="micro" aria-live="polite"></div>
+        <div id="room">
+          <button class="side prev" aria-label="Previous artwork">
+            <svg><use href="#arrow" /></svg>
+          </button>
+          <button id="stage" aria-label="View artwork only">
+            <canvas id="art"></canvas><span id="glint"></span
+            ><span id="stamp"></span>
+          </button>
+          <button class="side next" aria-label="Next artwork">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+        <section id="intro">
+          <h1>For better, for worse.</h1>
+          <button class="link" id="create">Create yours <span>↗</span></button>
+        </section>
+        <form id="wizard" hidden autocomplete="off">
+          <div class="micro" id="step"></div>
+          <div class="page">
+            <label for="person">What should we call you?</label
+            ><input
+              id="person"
+              placeholder="Name or initials"
+              maxlength="24"
+            /><input
+              id="partner"
+              placeholder="Second name (optional)"
+              aria-label="Second name"
+              maxlength="24"
+              hidden
+            />
           </div>
-          <form id="editor" hidden autocomplete="off">
-            <button type="button" id="back" class="back">← Gallery</button>
-            <h2>Make it <em>yours.</em></h2>
-            <label
-              >Name or initials<input
-                id="name"
-                maxlength="24"
-                placeholder="Your name"
-                required
-                autocomplete="off"
-                pattern=".*\S.*"
-            /></label>
-            <div class="flex">
-              <label
-                >First month<input
-                  type="month"
-                  placeholder="YYYY-MM"
-                  id="start"
-                  value="2027-01"
-                  min="2016-02"
-                  max="2046-12"
-                  required
-                  pattern="20[0-9]{2}-(0[1-9]|1[012])" /></label
-              ><label
-                >Monthly USD<input
-                  id="amount"
-                  type="number"
-                  min="1"
-                  max="10000000"
-                  value="500"
-                  required
-              /></label>
+          <div class="page">
+            <label for="date">When did it begin?</label
+            ><input
+              id="date"
+              type="date"
+              min="2009-01-03"
+              max="2099-12-31"
+            /><small id="dateNote"></small>
+          </div>
+          <div class="page">
+            <label for="amount">How much will you set aside?</label>
+            <div class="money">
+              $
+              <input
+                id="amount"
+                type="number"
+                min="1"
+                max="10000000"
+                inputmode="numeric"
+                value="500"
+                aria-label="Monthly amount in US dollars"
+              />
+              <small>USD / month</small>
             </div>
-            <label
-              >Commitment<select id="years">
-                <option value="1">1 year</option>
-                <option value="5">5 years</option>
-                <option value="10">10 years</option>
-                <option value="20" selected>20 years</option>
-                <option value="30">30 years</option>
-              </select></label
-            >
-            <button class="cta">
-              I do
-              <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </button>
-            <small>Private to this tab. No account or payment.</small>
-          </form>
-          <div id="done" hidden>
-            <div class="eyebrow" id="serial"></div>
-            <h2>
-              A promise<br />
-              <em>in time.</em>
-            </h2>
-            <p id="pledge"></p>
-            <div class="flex" id="endActions">
-              <button class="cta" id="save">Save artwork ↓</button
-              ><button class="back" id="edit">Edit</button>
-            </div>
-            <small id="notice" role="status"
-              >High-resolution PNG · 2400 × 3000</small
-            >
+          </div>
+          <div class="page">
+            <h2>For how long?</h2>
+            <div id="choices"></div>
+          </div>
+          <div class="page">
+            <h2>Will you hold Bitcoin<br />for better, for worse?</h2>
+            <p id="review"></p>
+          </div>
+          <div class="row">
+            <button type="button" id="back">Back</button
+            ><button class="link" id="forward">Continue</button
+            ><button type="button" id="skip">Skip motion</button>
+          </div>
+        </form>
+        <section id="result" hidden>
+          <h2 id="names"></h2>
+          <p id="promise"></p>
+          <div class="row">
+            <button id="edit">Edit</button
+            ><button class="link" id="export">Save artwork ↗</button
+            ><button id="share">Share</button>
           </div>
         </section>
-        <div
-          id="stage"
-          role="img"
-          aria-label="A luminous ring drawn from Bitcoin price history"
-        >
-          <canvas id="ring"></canvas><canvas id="dust"></canvas>
-          <div id="inscription">
-            <strong id="initials"></strong><small id="dates"></small>
+        <section id="shared" hidden>
+          <h2>A promise in light.</h2>
+          <div class="row">
+            <button id="saveShared">Save artwork</button
+            ><button class="link" id="new">Create yours ↗</button>
           </div>
-        </div>
+        </section>
       </main>
       <footer>
-        <div class="flex">
-          <button class="round" id="prev" aria-label="Previous artwork">
-            <svg viewBox="0 0 24 24">
-              <path d="M20 12H4m7-7-7 7 7 7" />
-            </svg></button
-          ><button class="round" id="next" aria-label="Next artwork">
-            <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
-          </button>
-          <div id="label" aria-live="polite"></div>
-        </div>
-        <div id="picks" class="flex"></div>
-        <div class="flex">
-          <button
-            class="quiet round"
-            id="play"
-            aria-label="Pause rotation"
-          ></button>
-          <button class="round" id="expand" aria-label="View artwork only">
-            <svg viewBox="0 0 24 24">
-              <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" />
-            </svg>
-          </button>
-        </div>
+        <div id="rail"></div>
+        <button id="source" class="micro"></button>
       </footer>
-      <button id="exit" hidden class="round" aria-label="Leave artwork view">
-        ×
-      </button>
     </div>
-    <dialog id="info">
-      <div class="row">
-        <span class="eyebrow">Artist’s note</span
-        ><button class="round" id="close" aria-label="Close">×</button>
+    <button id="leave" hidden aria-label="Exit immersive view">×</button>
+    <dialog id="modal">
+      <div class="top">
+        <span class="micro">btc.wedding</span
+        ><button id="close" aria-label="Close">×</button>
       </div>
-      <h3>Time, drawn in light.</h3>
-      <p>
-        One strand could break. Hundreds, woven together, become a ring. Each
-        fold remembers a rise or fall in Bitcoin’s history.
-      </p>
-      <p>
-        Choose a weave with the arrows. Move across the light to stir the dust.
-        Add a name and a monthly promise to make a keepsake.
-      </p>
-      <details>
-        <summary>Reading your ring</summary>
+      <article id="notes">
+        <h2>Time, drawn in light.</h2>
+        <p id="note"></p>
         <p>
-          Each point on the outer rim marks one month of your promise. Larger
-          points mark anniversaries. Bright points fall within the historical
-          record, dim ones lie beyond it. These marks show time, not verified
-          purchases.
+          Five studies of the same promise. Move across the sculpture to change
+          your perspective. Use the arrows, swipe, or tap the work to step
+          inside.
         </p>
+        <details>
+          <summary>What the marks mean</summary>
+          <p>
+            The 120 marks trace monthly changes in Bitcoin’s price from December
+            2016 through November 2026 (Bitstamp BTC/USD). The 21 divisions
+            recall Bitcoin’s supply limit of 21 million. Each halving adds a
+            layer of dust.
+          </p>
+          <p>
+            We studied how value averaging can require extra cash in falling
+            markets. This work uses a simpler promise — the same amount each
+            month. Your budget shapes a seed, never a transaction or a forecast.
+          </p>
+        </details>
+        <details>
+          <summary>Privacy &amp; provenance</summary>
+          <p>
+            For past dates we ask mempool.space for a block around noon UTC.
+            Only a timestamp is sent. We check its date and use Genesis if no
+            match is available. Future dates also use Genesis. Names and amounts
+            stay in your tab and on your certificate.
+          </p>
+          <p>
+            A shared link contains a visual seed and block reference. It can
+            reveal the block date. The seed is an artistic identifier, not
+            encryption.
+          </p>
+        </details>
+        <button class="link" id="pause">Pause motion</button>
+      </article>
+      <article id="record">
+        <h2>Origin</h2>
+        <p id="origin"></p>
+        <div class="micro" id="serial"></div>
+        <p id="digest"></p>
+        <a id="explorer" target="_blank" rel="noreferrer">View block ↗</a>
+      </article>
+      <article id="downloads">
+        <h2>Take it with you.</h2>
+        <button data-format="art">Artwork <small>3000 × 3000</small></button
+        ><button data-format="certificate">
+          Certificate <small>2400 × 3000</small></button
+        ><button data-format="wall">
+          Wallpaper <small>1440 × 3200</small>
+        </button>
+        <p role="status" id="notice"></p>
+      </article>
+      <article id="sharing">
+        <h2>Share the light.</h2>
         <p>
-          The name, start month, amount and duration set the orientation and
-          fine detail. A larger budget gently widens the weave. The inner glow
-          follows historical monthly changes. For short or future plans the full
-          ten-year gallery series supplies the texture.
+          Anyone with the link can recreate the artwork and see its source
+          block. Your inscription and monthly amount are omitted.
         </p>
-      </details>
-      <details>
-        <summary>Behind the numbers</summary>
-        <p>
-          The gallery uses 120 Bitstamp BTC/USD monthly closes, December 2016
-          through November 2026. The first return uses the first day’s close.
-          Longer historical commitments use up to 120 available months from the
-          chosen interval.
-        </p>
-        <p>
-          Our research on value averaging asks what happens when a price drop
-          demands more cash than someone can spare. Here the promise is simpler.
-          Each month gets the same amount, whatever the market does. The artwork
-          makes no forecast and places no orders.
-        </p>
-      </details>
+        <input readonly aria-label="Artwork link" id="url" /><button
+          class="link"
+          id="copy"
+        >
+          Copy link
+        </button>
+      </article>
     </dialog>
-    <script>
-      const historyData = [
-        ["2016-02", 371.81, 370.91, 399.28, 438.27, 435.23],
-        ["2016-03", 432.5, 411.75, 415.85, 416.64, 414.66],
-        ["2016-04", 416.31, 417.75, 429.45, 447.7, 448.37],
-        ["2016-05", 453.0, 458.21, 457.56, 438.8, 531.84],
-        ["2016-06", 536.95, 583.03, 695.0, 601.3, 667.95],
-        ["2016-07", 674.86, 663.0, 664.6, 649.95, 623.83],
-        ["2016-08", 606.35, 591.88, 565.55, 582.78, 570.75],
-        ["2016-09", 571.05, 625.67, 606.71, 595.41, 608.23],
-        ["2016-10", 612.98, 614.34, 635.96, 654.52, 697.01],
-        ["2016-11", 726.6, 709.31, 711.06, 749.22, 742.06],
-        ["2016-12", 751.54, 766.84, 775.89, 859.96, 966.3],
-        ["2017-01", 997.75, 909.75, 821.86, 923.76, 963.99],
-        ["2017-02", 983.67, 1050.4, 1011.53, 1130.01, 1191.21],
-        ["2017-03", 1226.39, 1150.05, 1257.32, 1037.56, 1070.31],
-        ["2017-04", 1083.94, 1184.03, 1173.45, 1233.2, 1350.21],
-        ["2017-05", 1390.86, 1649.54, 1705.48, 2099.97, 2298.01],
-        ["2017-06", 2413.63, 2806.0, 2424.91, 2713.48, 2465.49],
-        ["2017-07", 2412.41, 2550.07, 1970.51, 2832.71, 2855.81],
-        ["2017-08", 2731.0, 3412.41, 4155.67, 4085.0, 4734.26],
-        ["2017-09", 4921.7, 4312.0, 3700.01, 3612.18, 4326.09],
-        ["2017-10", 4377.22, 4597.98, 5679.7, 5969.0, 6434.21],
-        ["2017-11", 6741.59, 7450.32, 7294.0, 8214.69, 9947.67],
-        ["2017-12", 10840.45, 15800.0, 17471.5, 14009.79, 13880.0],
-        ["2018-01", 13443.41, 14999.99, 13607.04, 10808.99, 10149.0],
-        ["2018-02", 8998.99, 8259.76, 10018.0, 9843.34, 10314.9],
-        ["2018-03", 10903.13, 9285.32, 8265.05, 8704.67, 6928.62],
-        ["2018-04", 6813.52, 7027.26, 8354.22, 8789.96, 9242.17],
-        ["2018-05", 9066.9, 9167.69, 8474.99, 7984.08, 7492.28],
-        ["2018-06", 7511.6, 7618.11, 6390.6, 6050.45, 6385.71],
-        ["2018-07", 6349.99, 6706.6, 6349.3, 7396.6, 7725.43],
-        ["2018-08", 7602.01, 6283.59, 6272.3, 6355.76, 7017.35],
-        ["2018-09", 7185.01, 6178.31, 6520.15, 6710.01, 6597.81],
-        ["2018-10", 6571.2, 6604.75, 6441.74, 6406.06, 6303.27],
-        ["2018-11", 6340.99, 6405.49, 5585.0, 4275.23, 3971.06],
-        ["2018-12", 4140.39, 3398.8, 3179.54, 3980.9, 3693.3],
-        ["2019-01", 3823.44, 3994.9, 3576.93, 3576.81, 3413.11],
-        ["2019-02", 3434.83, 3622.94, 3566.29, 3939.82, 3791.36],
-        ["2019-03", 3807.05, 3844.64, 3901.21, 3982.07, 4096.08],
-        ["2019-04", 4136.32, 5287.88, 5027.31, 5386.8, 5269.0],
-        ["2019-05", 5318.42, 5940.89, 8208.69, 7624.95, 8547.2],
-        ["2019-06", 8556.27, 7932.27, 8857.19, 10661.3, 10760.1],
-        ["2019-07", 10577.43, 12286.14, 10850.0, 10328.83, 10085.34],
-        ["2019-08", 10407.71, 11983.43, 10301.44, 10112.01, 9594.15],
-        ["2019-09", 9767.53, 10400.18, 10305.74, 10020.58, 8298.45],
-        ["2019-10", 8319.01, 8178.54, 8155.13, 8025.9, 9150.07],
-        ["2019-11", 9250.45, 8767.37, 8463.49, 7285.85, 7550.67],
-        ["2019-12", 7412.66, 7524.26, 7115.08, 7509.7, 7168.36],
-        ["2020-01", 7178.68, 8044.44, 8809.17, 8655.93, 9327.85],
-        ["2020-02", 9377.17, 9902.0, 9899.78, 9668.13, 8527.74],
-        ["2020-03", 8528.95, 8033.7, 5343.64, 5813.15, 6421.14],
-        ["2020-04", 6652.07, 7367.36, 6619.0, 7137.79, 8627.32],
-        ["2020-05", 8832.44, 9801.35, 9306.21, 9171.96, 9446.19],
-        ["2020-06", 10203.64, 9783.0, 9435.15, 9683.12, 9132.96],
-        ["2020-07", 9233.38, 9437.16, 9190.07, 9539.51, 11356.74],
-        ["2020-08", 11817.49, 11776.9, 11852.2, 11667.7, 11655.0],
-        ["2020-09", 11923.96, 10123.96, 10783.83, 10534.31, 10778.22],
-        ["2020-10", 10622.71, 10925.2, 11511.11, 12983.26, 13816.08],
-        ["2020-11", 13762.0, 15489.15, 15975.49, 18435.2, 19700.19],
-        ["2020-12", 18771.43, 18316.43, 19434.87, 23835.1, 28992.79],
-        ["2021-01", 29402.64, 40667.07, 36756.57, 32992.06, 33141.38],
-        ["2021-02", 33532.74, 46416.45, 47942.57, 54173.65, 45240.96],
-        ["2021-03", 49629.33, 52427.8, 55644.37, 54070.92, 58782.58],
-        ["2021-04", 58728.53, 58096.6, 63239.19, 51683.95, 57775.27],
-        ["2021-05", 57851.91, 58984.75, 46708.89, 37500.54, 37341.41],
-        ["2021-06", 36693.3, 33411.69, 40171.47, 32545.26, 35037.23],
-        ["2021-07", 33564.21, 32898.79, 31848.65, 32300.88, 41490.13],
-        ["2021-08", 39839.0, 43858.42, 47028.3, 49301.86, 47156.09],
-        ["2021-09", 48853.49, 46091.94, 48150.94, 43589.53, 43834.43],
-        ["2021-10", 48171.86, 53957.21, 61657.35, 60702.68, 61359.44],
-        ["2021-11", 60922.85, 67559.0, 63606.09, 56294.11, 56974.12],
-        ["2021-12", 57251.59, 50543.3, 48876.84, 48618.99, 46214.37],
-        ["2022-01", 47777.42, 41690.77, 43102.01, 35091.11, 38491.92],
-        ["2022-02", 38733.04, 44091.56, 44582.48, 38269.94, 43178.98],
-        ["2022-03", 44443.96, 38753.65, 39302.7, 42393.41, 45517.27],
-        ["2022-04", 46307.81, 42290.11, 40563.18, 39726.03, 37639.8],
-        ["2022-05", 38488.34, 34025.5, 31295.03, 30264.66, 31762.76],
-        ["2022-06", 29787.4, 30185.58, 22555.27, 19963.68, 19924.89],
-        ["2022-07", 19239.47, 21584.14, 20835.39, 22682.26, 23322.53],
-        ["2022-08", 23282.92, 23821.68, 24110.0, 21411.0, 20059.0],
-        ["2022-09", 20128.0, 19322.0, 19691.0, 19403.0, 19425.0],
-        ["2022-10", 19312.0, 19420.0, 19066.0, 19206.0, 20498.0],
-        ["2022-11", 20480.0, 18550.0, 16874.0, 16197.0, 17170.0],
-        ["2022-12", 16977.0, 17229.0, 17362.0, 16821.0, 16528.0],
-        ["2023-01", 16615.0, 17119.0, 20885.0, 22717.0, 23127.0],
-        ["2023-02", 23735.0, 22961.0, 24332.0, 24188.0, 23136.0],
-        ["2023-03", 23634.0, 21704.0, 24368.0, 27320.0, 28476.0],
-        ["2023-04", 28469.0, 27969.0, 30332.0, 27817.0, 29235.0],
-        ["2023-05", 28079.0, 27690.0, 27166.0, 26856.0, 27219.0],
-        ["2023-06", 26826.0, 26510.0, 25573.0, 29889.0, 30469.0],
-        ["2023-07", 30592.0, 30293.0, 30301.0, 29789.0, 29231.0],
-        ["2023-08", 29696.0, 29764.0, 29172.0, 26042.0, 25932.0],
-        ["2023-09", 25798.0, 25908.0, 26607.0, 26581.0, 26966.0],
-        ["2023-10", 27995.0, 27933.0, 27174.0, 30002.0, 34661.0],
-        ["2023-11", 35440.0, 35640.0, 37877.0, 37424.0, 37719.0],
-        ["2023-12", 38707.0, 44193.0, 41925.0, 44002.0, 42258.0],
-        ["2024-01", 44187.0, 46995.0, 42493.0, 39528.0, 42558.0],
-        ["2024-02", 43071.0, 45300.0, 51942.0, 51253.0, 61161.0],
-        ["2024-03", 62444.0, 68285.0, 69516.0, 63807.0, 71285.0],
-        ["2024-04", 69699.0, 71613.0, 63438.0, 66855.0, 60632.0],
-        ["2024-05", 58256.0, 61181.0, 66242.0, 69118.0, 67477.0],
-        ["2024-06", 67723.0, 69306.0, 66182.0, 64233.0, 62676.0],
-        ["2024-07", 62829.0, 56710.0, 64769.0, 67562.0, 64612.0],
-        ["2024-08", 65293.0, 61699.0, 57557.0, 60383.0, 58967.0],
-        ["2024-09", 57310.0, 54866.0, 59130.0, 63563.0, 63302.0],
-        ["2024-10", 60807.0, 62133.0, 67061.0, 67382.0, 70231.0],
-        ["2024-11", 69490.0, 76561.0, 91070.0, 99013.0, 96441.0],
-        ["2024-12", 97291.0, 101204.0, 104427.0, 95098.0, 93381.0],
-        ["2025-01", 94388.0, 95065.0, 100512.0, 103632.0, 102412.0],
-        ["2025-02", 100638.0, 96472.0, 97591.0, 96572.0, 84321.0],
-        ["2025-03", 86033.0, 86192.0, 84347.0, 83823.0, 82538.0],
-        ["2025-04", 85170.0, 76244.0, 83686.0, 93481.0, 94181.0],
-        ["2025-05", 96535.0, 103261.0, 103793.0, 111743.0, 104646.0],
-        ["2025-06", 105705.0, 105792.0, 105617.0, 101015.0, 107179.0],
-        ["2025-07", 105709.0, 108947.0, 117769.0, 120011.0, 115750.0],
-        ["2025-08", 113243.0, 116675.0, 117446.0, 116891.0, 108269.0],
-        ["2025-09", 109244.0, 112098.0, 115387.0, 112741.0, 114065.0],
-        ["2025-10", 118668.0, 123345.0, 110804.0, 107595.0, 109554.0],
-        ["2025-11", 110047.0, 102286.0, 95539.0, 84679.0, 90382.0],
-        ["2025-12", 86291.0, 90649.0, 86412.0, 88539.0, 87496.0],
-        ["2026-01", 88728.0, 91031.0, 95577.0, 89464.0, 78635.0],
-        ["2026-02", 76888.0, 70283.0, 68792.0, 67612.0, 66985.0],
-        ["2026-03", 65771.0, 65975.0, 72831.0, 67860.0, 68215.0],
-        ["2026-04", 68102.0, 71110.0, 74818.0, 78208.0, 76310.0],
-        ["2026-05", 78232.0, 80199.0, 79062.0, 75451.01, 73567.99],
-        ["2026-06", 71313.86, 63061.78, 66282.05, 63948.96, 58526.17],
-        ["2026-07", 59963.46, 62237.84, 64713.83, 66082.49, 62817.96],
-        ["2026-08", 62759.82, 64908.72, 63025.94, 77065.64, 78571.17],
-        ["2026-09", 77397.43, 78449.0, 75577.29, 86201.35, 83562.58],
-        ["2026-10", 84852.65, 81676.02, 82131.1, 81315.35, 77429.98],
-        ["2026-11", 78233.25, 74742.52, 65312.48, 61169.55, 59539.14],
-      ];
-      const editions = [
-        {
-          title: "Solstice",
-          colors: ["#ff742e", "#ffc376", "#fff2cb"],
-          freq: 3,
-        },
-        {
-          title: "Tidal silk",
-          colors: ["#318aa9", "#89dfdb", "#e7ffff"],
-          freq: 5,
-        },
-        {
-          title: "Afterglow",
-          colors: ["#b3466a", "#ffa497", "#ffe7bd"],
-          freq: 2,
-        },
-      ];
-      function rand(seed) {
-        return () =>
-          (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
-      }
-      function hash(str) {
-        return (
-          Array.from(str).reduce(
-            (n, x) => Math.imul(n ^ x.codePointAt(0), 16777619),
-            2166136261,
-          ) >>> 0
-        );
-      }
-      const tau = Math.PI * 2;
-      function draw(c, size, p, mini = false) {
-        const { cos, sin, PI, log, abs, pow } = Math,
-          { freq, colors: col } = editions[p.art],
-          seed = hash(p.name + "|" + p.start + "|" + p.amount + "|" + p.years),
-          rnd = rand(seed),
-          offset = p.name ? rnd() * tau : 0;
-        c.save();
-        c.clearRect(0, 0, size, size);
-        c.scale(size / 1000, size / 1000);
-        c.translate(500, 500);
-        const radial = (x, y, r, color, a) => {
-          let g = c.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, color);
-          g.addColorStop(1, color + "00");
-          c.globalAlpha = a;
-          c.fillStyle = g;
-          c.fillRect(x - r, y - r, 2 * r, 2 * r);
-        };
-        const dot = (x, y, r, color, a) => {
-          c.globalAlpha = a;
-          c.fillStyle = color;
-          c.beginPath();
-          c.arc(x, y, r, 0, tau);
-          c.fill();
-        };
-        const start = +p.start.slice(0, 4) * 12 + Number(p.start.slice(5)) - 1;
-        const progress = Math.min(
-          p.years * 12,
-          Math.max(0, 2026 * 12 + 11 - start),
-        );
-        let prices = historyData
-          .filter((r) => r[0] >= p.start)
-          .slice(0, p.years * 12)
-          .slice(-120);
-        if (prices.length < 12) prices = historyData.slice(-120);
-        let returns = prices.map((r, i) =>
-          Math.tanh(log(r[5] / (prices[i - 1]?.[5] || r[1])) * 3),
-        );
-        function movement(t) {
-          if (!returns.length) return 0;
-          let j = t * returns.length,
-            i = Math.floor(j),
-            f = (1 - cos((j - i) * PI)) / 2;
-          return (
-            returns[i % returns.length] * (1 - f) +
-            returns[(i + 1) % returns.length] * f
-          );
-        }
-        const count = mini ? 260 : 1050,
-          pts = [];
-        for (let i = 0; i < count; i++) {
-          let t = i / count,
-            a = t * tau - PI / 2,
-            b = a + offset,
-            fl = movement(t),
-            s = sin(b * freq + 0.55),
-            k = sin(2 * b - 1);
-          pts.push({
-            a,
-            b,
-            fl,
-            x: cos(a),
-            y: sin(a),
-            mid: 307 + 21 * s + 16 * k + 9 * sin(7 * b + 1.7) + fl * 6,
-            width:
-              75 +
-              21 * cos(3 * b + 2) +
-              18 * k +
-              Math.min(20, Math.log10(p.amount + 1) * 4),
-            phase: freq * b + 0.76 * sin(2 * b) + 0.3 * cos(5 * b) + 0.17 * fl,
-          });
-        }
-        c.globalCompositeOperation = "lighter";
-        if (!mini) {
-          for (let i = 0; i < pts.length; i += 12) {
-            let { x, y, mid } = pts[i];
-            radial(x * mid, y * mid, 158, col[0], 0.026);
-          }
-          for (let i = 0; i < 9500; i++) {
-            let { x, y, mid, width } = pts[Math.floor(rnd() * count)],
-              r = mid + (rnd() + rnd() + rnd() - 1.5) * width * 1.65;
-            if (r > 475 || r < 110) continue;
-            dot(
-              x * r,
-              y * r,
-              0.15 + pow(rnd(), 5) * 1.1,
-              col[i % 3],
-              rnd() * 0.57 * Math.min(1, (475 - r) / 45),
-            );
-          }
-        }
-        const N = mini ? 48 : 208;
-        for (let j = 0; j < N; j++) {
-          let u = j / (N - 1),
-            v = u * tau,
-            group = j % 3;
-          c.beginPath();
-          for (let i = 0; i < count; i++) {
-            let q = pts[i],
-              b = q.b,
-              phase = q.phase;
-            let wave =
-              p.art === 0
-                ? 0.68 * sin(phase + v) +
-                  0.3 * cos(2 * b - v * 2 + 0.4) +
-                  0.17 * sin(5 * b + v * 3)
-                : p.art === 1
-                  ? 0.74 * sin(phase + v) +
-                    0.34 * sin(3 * b - 2 * v) +
-                    0.12 * cos(11 * b + v)
-                  : 0.67 * cos(phase + v) +
-                    0.41 * sin(3 * b + 3 * v) +
-                    0.12 * sin(7 * b - v);
-            let r =
-              q.mid +
-              q.width * wave +
-              1.6 * sin(13 * b + v * 5) +
-              q.fl * 3 * sin(v);
-            c.lineTo(q.x * r, q.y * r);
-          }
-          c.closePath();
-          c.lineWidth = mini ? 3 : j % 17 === 0 ? 1.18 : 0.68;
-          c.strokeStyle = col[group];
-          c.globalAlpha = mini
-            ? 0.56
-            : (0.16 + 0.17 * (0.5 + 0.5 * cos(3 * v))) *
-              (group === 2 ? 0.76 : 1);
-          c.stroke();
-        }
-        if (!mini) {
-          for (let j = 0; j < 13; j++) {
-            c.beginPath();
-            for (let q of pts) {
-              let r =
-                q.mid +
-                (j % 2 ? 1 : -1) * (91 + j * 3.15) +
-                q.fl * 5 +
-                14 * sin(q.b * 3 + j * 0.16);
-              c.lineTo(q.x * r, q.y * r);
-            }
-            c.closePath();
-            c.strokeStyle = col[j % 3];
-            c.lineWidth = 0.73;
-            c.globalAlpha = 0.21;
-            c.stroke();
-          }
-          for (let i = 0; i < prices.length; i++) {
-            let q = pts[Math.floor((i * count) / prices.length)],
-              r = q.mid + q.fl * 47,
-              x = q.x * r,
-              y = q.y * r;
-            dot(x, y, 1.2 + abs(q.fl) * 1.3, col[2], 0.9);
-            radial(x, y, 8, col[1], 0.45);
-          }
-          for (let i = 0; i < 12; i++) {
-            let q = pts[Math.floor(((i + 0.27) * count) / 12)],
-              r = q.mid + 99 * sin(i * 3.71 + 1),
-              x = q.x * r,
-              y = q.y * r;
-            radial(x, y, 27, col[0], 0.37);
-            radial(x, y, 7, col[1], 0.84);
-            dot(x, y, 2.2, col[2], 1);
-            c.save();
-            c.translate(x, y);
-            c.rotate(0.19);
-            c.fillStyle = col[2];
-            c.globalAlpha = 0.88;
-            c.beginPath();
-            for (let j = 0; j < 8; j++) {
-              let a = (j * PI) / 4,
-                h = j % 2 ? 1 : 8 + rnd() * 10;
-              c.lineTo(h * cos(a), h * sin(a));
-            }
-            c.closePath();
-            c.fill();
-            c.restore();
-          }
-          if (p.name) {
-            const months = p.years * 12;
-            for (let i = 0; i < months; i++) {
-              let a = (i * tau) / months - PI / 2;
-              dot(
-                464 * cos(a),
-                464 * sin(a),
-                i % 12 ? 1.45 : 2.75,
-                col[2],
-                i < progress ? 1 : 0.28,
-              );
-            }
-          }
-        }
-        c.restore();
-      }
-
-      const $ = (id) => document.getElementById(id),
-        base = { art: 0, name: "", years: 20, start: "2016-12", amount: 500 };
-      let art = 0,
-        mode = "intro",
-        p = base,
-        delay,
-        paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const dateRange = (x) => {
-        let year = Number(x.start.slice(0, 4)),
-          month = Number(x.start.slice(5));
-        return (
-          x.start +
-          " — " +
-          (year + x.years - (month === 1 ? 1 : 0)) +
-          "-" +
-          String(month === 1 ? 12 : month - 1).padStart(2, "0")
-        );
-      };
-      const money = (n) => "$" + n.toLocaleString("en-US");
-      function update() {
-        clearTimeout(delay);
-        p =
-          mode === "intro"
-            ? { ...base, art }
-            : {
-                art,
-                name: $("name").value.trim(),
-                amount: Math.max(1, Math.min(1e7, +$("amount").value || 1)),
-                start: $("start").value || "2027-01",
-                years: +$("years").value,
-              };
-        const ed = editions[art],
-          range = dateRange(p);
-        document.documentElement.style.setProperty("--gold", ed.colors[1]);
-        $("label").innerHTML =
-          '<span class="num">0' + (art + 1) + "</span>" + ed.title;
-        $("initials").textContent = p.name
-          ? Array.from(p.name).length > 10
-            ? p.name
-                .split(/\s+/)
-                .map((x) => Array.from(x)[0])
-                .slice(0, 3)
-                .join("")
-            : p.name
-          : "";
-        $("dates").textContent = p.name
-          ? p.start.slice(0, 4) + " — " + range.slice(-7, -3)
-          : "";
-        $("serial").textContent =
-          ed.title +
-          " · " +
-          hash(JSON.stringify(p)).toString(16).padStart(8, "0");
-        $("pledge").textContent =
-          "I, " +
-          p.name +
-          ", commit to setting aside " +
-          money(p.amount) +
-          " for Bitcoin every month for " +
-          p.years +
-          (p.years === 1 ? " year." : " years.");
-        $("stage").setAttribute(
-          "aria-label",
-          ed.title +
-            " · " +
-            (p.name || "Bitcoin price history") +
-            " · " +
-            (p.name ? range : "2016 – 2026"),
-        );
-        [...$("picks").children].forEach((b, i) =>
-          b.setAttribute("aria-pressed", i === art),
-        );
-        const c = $("ring");
-        c.width = c.height = Math.min(
-          2200,
-          Math.max(
-            1100,
-            Math.round($("stage").clientWidth * devicePixelRatio * 1.35),
-          ),
-        );
-        draw(c.getContext("2d"), c.width, p);
-        particles();
-      }
-      editions.forEach((ed, i) => {
-        let b = document.createElement("button"),
-          c = document.createElement("canvas");
-        c.width = c.height = 128;
-        draw(c.getContext("2d"), 128, { ...base, art: i }, true);
-        b.className = "pick";
-        b.title = ed.title;
-        b.setAttribute("aria-label", ed.title);
-        b.append(c);
-        b.onclick = () => switchArt(i);
-        $("picks").append(b);
-      });
-      function switchArt(i) {
-        art = (i + 3) % 3;
-        update();
-      }
-      $("prev").onclick = () => switchArt(art - 1);
-      $("next").onclick = () => switchArt(art + 1);
-      function screen(m) {
-        mode = m;
-        for (let id of ["intro", "editor", "done"]) $(id).hidden = id !== m;
-        document.body.classList.toggle("editing", m === "editor");
-        update();
-        if (m === "editor" && !matchMedia("(max-width: 740px)").matches)
-          $("name").focus({ preventScroll: true });
-        if (m === "done") $("save").focus({ preventScroll: true });
-        window.scrollTo(0, 0);
-      }
-      $("home").onclick = $("back").onclick = () => screen("intro");
-      $("edit").onclick = $("create").onclick = () => screen("editor");
-      $("editor").oninput = () => {
-        clearTimeout(delay);
-        delay = setTimeout(update, 180);
-      };
-      $("editor").onsubmit = (e) => {
-        e.preventDefault();
-        if ($("start").value < "2016-02" || $("start").value > "2046-12")
-          return alert(
-            "Choose a month between February 2016 and December 2046.",
-          );
-        screen("done");
-      };
-      $("about").onclick = () => $("info").showModal();
-      $("close").onclick = () => $("info").close();
-      function focusArt(on) {
-        document.body.classList.toggle("focus", on);
-        $("exit").hidden = !on;
-        $(on ? "exit" : "expand").focus();
-      }
-      $("expand").onclick = () => focusArt(true);
-      $("exit").onclick = () => focusArt(false);
-      document.addEventListener("keydown", (e) => {
-        if ($("info").open || ["INPUT", "SELECT"].includes(e.target.tagName))
-          return;
-        if (e.key === "Escape" && !$("exit").hidden) focusArt(false);
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight")
-          switchArt(art + (e.key === "ArrowLeft" ? -1 : 1));
-      });
-      let animationId;
-      let seed = rand(1948),
-        dust = Array.from({ length: 650 }, () => [
-          seed() * tau,
-          170 + seed() * 299,
-          seed(),
-          seed() * tau,
-        ]),
-        mouse = null,
-        time = 0,
-        then = 0;
-      const dc = $("dust");
-      dc.width = dc.height = 1200;
-      $("stage").onpointermove = (e) => {
-        let r = dc.getBoundingClientRect();
-        mouse = [
-          ((e.clientX - r.left) / r.width) * 1000 - 500,
-          ((e.clientY - r.top) / r.height) * 1000 - 500,
-        ];
-      };
-      $("stage").onpointerleave = () => (mouse = null);
-      function particles() {
-        const c = dc.getContext("2d");
-        c.setTransform(1.2, 0, 0, 1.2, 600, 600);
-        c.clearRect(-500, -500, 1000, 1000);
-        c.fillStyle = editions[art].colors[2];
-        for (let [a, r, s, f] of dust) {
-          let angle = a + time * (s + 0.2) * 0.024,
-            x = r * Math.cos(angle),
-            y = r * Math.sin(angle),
-            light = 0;
-          if (mouse) {
-            let dx = x - mouse[0],
-              dy = y - mouse[1];
-            light = Math.exp(-(dx * dx + dy * dy) / 14000);
-            x += dx * light * 0.62;
-            y += dy * light * 0.62;
-          }
-          c.globalAlpha = Math.min(
-            1,
-            (0.46 + 0.4 * Math.sin(time * 1.4 + f)) * s + light,
-          );
-          c.beginPath();
-          c.arc(x, y, 0.34 + s * 0.93 + light * 1.5, 0, tau);
-          c.fill();
-        }
-      }
-      function frame(t) {
-        if (!paused && t - then > 32) {
-          time += Math.min(0.08, (t - then) / 1000);
-          then = t;
-          particles();
-        }
-        if (!paused) animationId = requestAnimationFrame(frame);
-      }
-      function motion() {
-        cancelAnimationFrame(animationId);
-        document.body.classList.toggle("paused", paused);
-        $("play").setAttribute(
-          "aria-label",
-          paused ? "Resume rotation" : "Pause rotation",
-        );
-        $("play").innerHTML =
-          '<svg viewBox="0 0 24 24"><path d="' +
-          (paused ? "M7 4l12 8-12 8z" : "M9 6v12m6-12v12") +
-          '"/></svg>';
-        if (!paused) animationId = requestAnimationFrame(frame);
-      }
-      $("play").onclick = () => {
-        paused = !paused;
-        motion();
-      };
-      let audio;
-      $("audio").onclick = async () => {
-        if (!window.AudioContext) {
-          $("audio").hidden = true;
-          return;
-        }
-        if (!audio) {
-          audio = new AudioContext();
-          const master = audio.createGain();
-          master.gain.value = 0;
-          master.connect(audio.destination);
-          [110, 164.81, 220.16, 277.18, 329.63, 493.88].forEach((hz, i) => {
-            let o = audio.createOscillator(),
-              gain = audio.createGain(),
-              lfo = audio.createOscillator(),
-              depth = audio.createGain();
-            o.frequency.value = hz;
-            lfo.frequency.value = 0.027 + i * 0.011;
-            gain.gain.value = 0.024 / (i + 1);
-            depth.gain.value = 0.021 / (i + 1);
-            lfo.connect(depth).connect(gain.gain);
-            o.connect(gain).connect(master);
-            o.start();
-            lfo.start();
-          });
-          master.gain.setTargetAtTime(1, audio.currentTime, 0.7);
-        } else if (audio.state === "running") await audio.suspend();
-        else await audio.resume();
-        const on = audio.state === "running";
-        $("audio").setAttribute("aria-pressed", on);
-        $("audio").style.color = on ? "var(--gold)" : "";
-        $("audio").querySelector("span").textContent =
-          "Sound " + (on ? "on" : "off");
-      };
-      function poster(p, w = 2400) {
-        const a = document.createElement("canvas");
-        a.width = w;
-        a.height = w * 1.25;
-        const c = a.getContext("2d"),
-          ed = editions[p.art];
-        c.scale(w / 2400, w / 2400);
-        c.fillStyle = "#100f0e";
-        c.fillRect(0, 0, 2400, 3000);
-        c.strokeStyle = ed.colors[1] + "65";
-        c.lineWidth = 2;
-        c.strokeRect(76, 76, 2248, 2848);
-        c.textAlign = "center";
-        const type = (str, y, font, color = "#f4edde", max = 2000) => {
-          c.font = font;
-          c.fillStyle = color;
-          c.fillText(str, 1200, y, max);
-        };
-        type("btc.wedding", 240, "72px Baskerville, Georgia, serif");
-        const ring = document.createElement("canvas");
-        ring.width = ring.height = 2060;
-        draw(ring.getContext("2d"), 2060, p);
-        c.drawImage(ring, 170, 258, 2060, 2060);
-        type("✧", 1320, "100px serif", ed.colors[1]);
-        type(p.name, 2440, "italic 144px Baskerville, Georgia, serif");
-        type(
-          money(p.amount) +
-            " monthly    ·    " +
-            p.years * 12 +
-            " months    ·    " +
-            dateRange(p),
-          2580,
-          "54px Baskerville, Georgia, serif",
-        );
-        type(
-          "FOR BETTER, FOR WORSE.     /     " +
-            ed.title.toUpperCase() +
-            "     /     " +
-            hash(JSON.stringify(p)).toString(16).toUpperCase().padStart(8, "0"),
-          2790,
-          "34px monospace",
-          ed.colors[1],
-        );
-        return a;
-      }
-      $("save").onclick = () => {
-        const b = $("save");
-        b.disabled = true;
-        $("notice").textContent = "Preparing your print…";
-        const snapshot = { ...p };
-        requestAnimationFrame(() => {
-          try {
-            poster(snapshot).toBlob((blob) => {
-              b.disabled = false;
-              if (!blob) {
-                $("notice").textContent = "Could not create PNG.";
-                return;
-              }
-              let link = document.createElement("a");
-              link.download =
-                "btc-wedding-" + editions[snapshot.art].title + ".png";
-              link.href = URL.createObjectURL(blob);
-              link.click();
-              setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-              $("notice").textContent = "High-resolution PNG · 2400 × 3000";
-            });
-          } catch {
-            b.disabled = false;
-            $("notice").textContent = "PNG export failed. Please try again.";
-          }
-        });
-      };
-      update();
-      motion();
-    </script>
+    <noscript>Please enable JavaScript to view the gallery.</noscript>
+    <script src="exhibit/prices.js"></script>
+    <script src="exhibit/art.js"></script>
+    <script src="exhibit/render.js"></script>
+    <script src="exhibit/app.js"></script>
   </body>
 </html>

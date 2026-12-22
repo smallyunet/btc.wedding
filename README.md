@@ -1,7 +1,7 @@
 # btc.wedding
 
-A generative Bitcoin art gallery. The three weaves use a fixed Bitstamp BTC/USD monthly sample (February 2016 through November 2026, UTC). The default artwork uses the final 120 months. Monthly returns deform the ring. The personal inscription, monthly amount and dates seed variations. Outer dots represent scheduled months and do not track payments.
+Five procedural studies of Bitcoin, time and commitment. Serve the repository root over HTTP for development. Node 22 and `npm run build` prepare dist/client for GitHub Pages. No runtime packages or remote fonts.
 
-Open index.html directly or run `npm run build` with Node 22 and serve dist/client. There are no install steps or network requests for pricing. Names and commitments remain in the page and the PNG the visitor chooses to save.
+The v1 gallery uses 120 Bitstamp BTC/USD month-end closes from Dec 2016 to Nov 2026. The first change is set to zero. For dated works, a request to mempool.space looks up a block near noon UTC. Genesis and block 840000 are bundled. Missing, future and unmatched dates explicitly fall back to Genesis. There are no live price forecasts or transactions.
 
-GitHub Pages publishes dist/client on pushes to main or manual dispatch. The previous Changefeed generator and assets are excluded from publication. Its last release was ca9824f.
+The URL fragment stores a visual seed, series, block hash, height and date. These links do not attest to block authenticity or ownership. Names and amounts are omitted but simple inputs may be guessed. Keep the v1 generator and frozen data stable for existing links. Prices and art logic are in exhibit. WebGL animates a 3D wire mesh, with a Canvas fallback and deterministic still prints. OFL font licenses are included.
