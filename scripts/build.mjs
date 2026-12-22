@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, readFile, readdir } from "node:fs/promises";
+import { cp, mkdir, rm, readFile, writeFile } from "node:fs/promises";
 import { Script } from "node:vm";
 import assert from "node:assert/strict";
 const html = await readFile("index.html", "utf8");
@@ -21,4 +21,11 @@ await mkdir("dist/client", { recursive: true });
 await mkdir("dist/server", { recursive: true });
 for (const f of ["index.html", "exhibit", "rings.png", "CNAME", "aureum.png"])
   await cp(f, "dist/client/" + f, { recursive: true });
+// Keep versioned URLs aligned with the document during Pages cache propagation.
+const rev = process.env.GITHUB_SHA?.slice(0, 12);
+if (rev)
+  await writeFile(
+    "dist/client/index.html",
+    html.replace(/(exhibit\/[\w-]+\.(?:js|css))"/g, `$1?v=${rev}"`),
+  );
 await cp("worker/index.js", "dist/server/index.js");

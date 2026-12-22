@@ -49,6 +49,7 @@ function makeRenderer(canvas) {
  float flash=pow(max(0.,cos(a-.36*t+phase)),14.);
  float vow=wave<0.?0.:pow(max(0.,cos(a+1.570796-wave*6.283185)),55.)*sin(wave*3.14159);
  float light=(.88+.42*flash+.14*cos(6.*a+.8*t)+.001*p.z+vow*4.);
+ if(kind==1.)light*=1.4;
  if(kind==3.)light+=2.2*flash;
  gl_Position=vec4(p.x/500.,-p.y/500.,-p.z/600.,1.);
  gl_PointSize=max(1.,props.x*size*.00165);

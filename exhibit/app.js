@@ -4,7 +4,8 @@ const today = () => new Date().toISOString().slice(0, 10);
 const fmt = (x) => new Intl.NumberFormat("en-US").format(x);
 const pad = (i) => String(i).padStart(2, "0");
 const hex = (n) => n.toString(16).padStart(8, "0");
-let id = 0,
+let halo = 0,
+  id = 0,
   mode = "intro",
   index = 0,
   duration = 20,
@@ -24,7 +25,7 @@ let time = 0,
   tilt = [0, 0],
   idle,
   frame = 0;
-const low = matchMedia("(max-width:760px)").matches;
+const mobile = matchMedia("(max-width:760px)");
 function fallback() {
   renderer = null;
   const node = document.createElement("canvas");
@@ -34,7 +35,7 @@ function fallback() {
   if (geometryNow) paintFlat();
 }
 function paintFlat() {
-  canvas.width = canvas.height = low ? 1100 : 1750;
+  canvas.width = canvas.height = mobile.matches ? 1100 : 1750;
   flat(canvas.getContext("2d"), canvas.width, geometryNow);
 }
 try {
@@ -60,7 +61,7 @@ function paint() {
 function animate(t) {
   frame = 0;
   if (paused || !renderer || document.hidden) return;
-  if (t - then >= (low ? 39 : 32)) {
+  if (t - then >= (mobile.matches ? 39 : 32)) {
     time += Math.min(0.065, (t - then) / 1000);
     then = t;
     tilt = tilt.map((v, i) => v + (mouse[i] - v) * 0.065);
@@ -131,7 +132,10 @@ $("leave").onclick = () => immerse(false);
 document.addEventListener("keydown", (e) => {
   if ($("modal").open || e.target.tagName === "INPUT") return;
   if (e.key === "Escape" && !$("leave").hidden) immerse(false);
-  if (mode === "intro" && ["ArrowLeft", "ArrowRight"].includes(e.key))
+  if (
+    ["intro", "result"].includes(mode) &&
+    ["ArrowLeft", "ArrowRight"].includes(e.key)
+  )
     choose(id + (e.key === "ArrowRight" ? 1 : -1));
 });
 $("rail").innerHTML =
@@ -143,8 +147,10 @@ document.querySelector(".next").onclick = () => choose(id + 1);
 function choose(i) {
   if (mode === "shared") return;
   id = (i + 5) % 5;
-  if (mode === "result") personalise();
-  else {
+  if (mode === "result") {
+    personalise();
+    $("names").textContent = names();
+  } else {
     seed = hash(block.hash);
     render();
   }
@@ -192,7 +198,7 @@ function render() {
           .map((n) => Array.from(n)[0])
           .join("")
       : "";
-  geometryNow = geometry(id, seed, Math.floor(block.height / 210000), false);
+  geometryNow = geometry(id, seed, Math.floor(block.height / 210000), halo);
   if (renderer) {
     renderer.upload(geometryNow, seed);
     paint();
@@ -217,6 +223,7 @@ function screen(next) {
   window.scrollTo(0, 0);
 }
 function gallery() {
+  halo = 0;
   pending++;
   lookup?.abort();
   history.replaceState(null, "", location.pathname);
@@ -228,6 +235,7 @@ function gallery() {
 $("brand").onclick = gallery;
 $("date").value = today();
 function personalise() {
+  halo = Number($("reserve").value);
   seed = hash(
     JSON.stringify([
       block.hash,
@@ -235,6 +243,7 @@ function personalise() {
       $("date").value,
       Number($("amount").value),
       duration,
+      ...(halo ? [halo] : []),
     ]),
   );
   render();
@@ -254,8 +263,8 @@ function page(i) {
   $("review").textContent = caption();
   $("back").textContent = i === 0 ? "Gallery" : "Back";
   dateInfo();
-  if (i === 4) personalise();
-  if (i === 0 && !low) $("person").focus();
+  if (i === 0) personalise();
+  if (i === 0 && !mobile.matches) $("person").focus();
   else $("forward").focus({ preventScroll: true });
 }
 function create() {
@@ -406,7 +415,7 @@ $("share").onclick = () => {
     location.origin +
     location.pathname +
     "#v1/" +
-    [id, hex(seed), block.height, block.date, block.hash].join("/");
+    [id, hex(seed), block.height, block.date, block.hash, halo].join("/");
   $("copy").textContent = "Copy link";
   openPanel("sharing");
 };
@@ -420,7 +429,10 @@ $("copy").onclick = async () => {
   }
 };
 function route() {
-  let [ver, k, n, h, date, digest] = location.hash.slice(1).split("/");
+  pending++;
+  lookup?.abort();
+  halo = 0;
+  let [ver, k, n, h, date, digest, rings] = location.hash.slice(1).split("/");
   const b = { height: Number(h), date, hash: digest };
   if (
     ver === "v1" &&
@@ -428,6 +440,7 @@ function route() {
     /^[0-9a-f]{8}$/.test(n) &&
     validBlock(b)
   ) {
+    halo = /^[123]$/.test(rings) ? Number(rings) : 0;
     id = Number(k);
     seed = parseInt(n, 16);
     block = b;

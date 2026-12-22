@@ -104,6 +104,15 @@
               />
               <small>USD / month</small>
             </div>
+            <div class="reserve">
+              Reserve halo
+              <select id="reserve" aria-label="Reserve halo">
+                <option value="0">None</option>
+                <option value="1">3 months</option>
+                <option value="2">6 months</option>
+                <option value="3">12 months</option>
+              </select>
+            </div>
           </div>
           <div class="page">
             <h2>For how long?</h2>
@@ -161,7 +170,8 @@
             The 120 marks trace monthly changes in Bitcoin’s price from December
             2016 through November 2026 (Bitstamp BTC/USD). The 21 divisions
             recall Bitcoin’s supply limit of 21 million. Each halving adds a
-            layer of dust.
+            layer of dust. The optional halo adds a fine outer band for three
+            months of spare cash, two for six and three for twelve.
           </p>
           <p>
             We studied how value averaging can require extra cash in falling
@@ -178,9 +188,9 @@
             stay in your tab and on your certificate.
           </p>
           <p>
-            A shared link contains a visual seed and block reference. It can
-            reveal the block date. The seed is an artistic identifier, not
-            encryption.
+            A shared link contains a visual seed, halo style and block
+            reference. It can reveal the block date. The seed is an artistic
+            identifier, not encryption.
           </p>
         </details>
         <button class="link" id="pause">Pause motion</button>

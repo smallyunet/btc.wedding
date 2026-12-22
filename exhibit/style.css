@@ -645,3 +645,56 @@ a {
     animation: none !important;
   }
 }
+
+#stage {
+  overflow: clip;
+}
+#glint {
+  inset: 1%;
+  width: 98%;
+  height: 98%;
+}
+.reserve {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+.reserve select {
+  color: var(--cream);
+  font: inherit;
+  border: 0;
+  background: #101010;
+  min-height: 44px;
+  padding: 0 8px;
+  margin-left: 8px;
+}
+#choices button {
+  min-width: 52px;
+}
+#notice {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #caption {
+    font-size: 11px;
+  }
+  #choices {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    max-width: 290px;
+    margin: auto;
+  }
+  #choices button {
+    grid-column: span 2;
+  }
+  #choices button:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  #rail button {
+    width: clamp(30px, 10vw, 44px);
+  }
+  #rail {
+    max-width: 55%;
+  }
+}

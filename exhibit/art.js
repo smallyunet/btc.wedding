@@ -63,14 +63,14 @@ function bend(t) {
     f = (1 - cos((j - k) * Math.PI)) / 2;
   return returns[k % 120] * (1 - f) + returns[(k + 1) % 120] * f;
 }
-function geometry(id, seed, era, low = false) {
+function geometry(id, seed, era, halo = 0) {
   const rng = random(seed),
     phase = ((seed % 999) / 999) * tau,
     tilt = 0.14 * sin(phase),
     layers = 4 + Math.min(6, era),
     paths = [],
     dots = [];
-  const n = low ? 340 : 680;
+  const n = 680;
   function line(points, width, alpha, hue = 0, solid = false) {
     paths.push({ points, width, alpha, hue, solid });
   }
@@ -140,7 +140,7 @@ function geometry(id, seed, era, low = false) {
         0.92,
         0.32,
       );
-      for (let i = 0; i < (low ? 300 : 780); i++) {
+      for (let i = 0; i < 780; i++) {
         let a = rng() * tau,
           [x, y, z] = xyz(a),
           w = rng() ** 3 * 25 + 1;
@@ -148,8 +148,8 @@ function geometry(id, seed, era, low = false) {
           x + w * (rng() - 0.5),
           y + w * (rng() - 0.5),
           z,
-          0.45 + 2 * rng() ** 4,
-          0.18 + rng() * 0.8,
+          0.75 + 2.55 * rng() ** 4,
+          0.29 + rng() * 0.7,
           j % 2,
           j + 1,
         ]);
@@ -246,6 +246,13 @@ function geometry(id, seed, era, low = false) {
         );
       }
   }
+  for (let j = 0; j < halo; j++)
+    line(
+      field.map(([a, m]) => polar(a, 465 + 9 * j + 1.8 * m)),
+      1.25,
+      0.5,
+      0.55,
+    );
   // Monthly markers and the 21 divisions of the outer dial.
   for (let i = 0; i < 120; i++)
     dots.push([
@@ -299,8 +306,11 @@ function flat(ctx, size, g) {
     ctx.beginPath();
     for (let [x, y] of b) ctx.lineTo(x, y);
     ctx.globalCompositeOperation = l.solid ? "source-over" : "lighter";
-    ctx.strokeStyle = "rgb(" + colour(g.id, l.hue) + ")";
-    ctx.globalAlpha = Math.min(1, l.alpha * b[0][3] * (1 + z * 0.001));
+    const lum = Math.min(1, l.alpha * b[0][3] * (1 + z * 0.001));
+    const rgb = colour(g.id, l.hue);
+    ctx.strokeStyle =
+      "rgb(" + (l.solid ? rgb.map((x) => Math.round(x * lum)) : rgb) + ")";
+    ctx.globalAlpha = l.solid ? 1 : lum;
     ctx.lineWidth = l.width;
     ctx.stroke();
   }
